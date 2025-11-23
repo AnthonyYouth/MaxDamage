@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max Damage - Single Player RPG Guides</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for a modern, darker gaming feel */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0A0A0A; /* Very dark background */
+            color: #E0E0E0; /* Light gray text */
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4, .font-extrabold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        .header-glow {
+            text-shadow: 0 0 8px rgba(107, 70, 193, 0.6); /* Soft purple glow */
+        }
+        .bg-dark-card {
+            background-color: #1A1A1A; /* Dark card background */
+            border: 1px solid #2A2A2A; /* Subtle border */
+        }
+        .btn-primary {
+            background-color: #6B46C1; /* Accent purple */
+            color: #FFFFFF;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .btn-primary:hover {
+            background-color: #553C9A; /* Darker purple on hover */
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+        .btn-secondary {
+            background-color: #2A2A2A;
+            color: #E0E0E0;
+            border: 1px solid #4A4A4A;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-secondary:hover {
+            background-color: #3A3A3A;
+            border-color: #6B46C1;
+        }
+
+        .gaming-card {
+            background-color: #1A1A1A; /* Dark card background */
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid #2A2A2A;
+        }
+        .gaming-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 70, 193, 0.2); /* Subtle purple glow on hover */
+            border-color: #6B46C1;
+        }
+
+        .build-detail-header {
+            background: linear-gradient(90deg, #1A1A1A, #2A2A2A); /* Subtle gradient for header */
+            border-bottom: 2px solid #6B46C1; /* Accent line */
+        }
+        .stat-badge {
+            background-color: #2A2A2A;
+            border-left: 3px solid #D69E2E; /* Gold accent */
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+        }
+        
+        /* Carousel specific styles */
+        #game-carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel-item {
+            flex-shrink: 0;
+            width: 100%; /* Each slide takes up the full width of the container */
+            box-sizing: border-box;
+            position: relative; /* Needed for the overlay */
+        }
+        .carousel-item img {
+            filter: brightness(0.7); /* Slightly dim images for text readability */
+            transition: filter 0.3s ease-in-out;
+        }
+        .carousel-item:hover img {
+            filter: brightness(0.9); /* Brighten on hover */
+        }
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 50%); /* Gradient overlay */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end; /* Align text to bottom */
+            opacity: 1; /* Always visible for text */
+            transition: background 0.3s, opacity 0.3s;
+            border-radius: 0.75rem; /* Matches gaming-card rounding */
+            padding-bottom: 2rem;
+        }
+        .text-shadow-lg {
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 1);
+        }
+        .carousel-indicator.active {
+            background-color: #6B46C1 !important;
+            border: 1px solid #8B5CF6;
+        }
+        .carousel-control-arrow {
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .carousel-control-arrow:hover {
+            background-color: #6B46C1;
+            border-color: #6B46C1;
+        }
+
+        /* Utility classes for game-specific colors */
+        .text-tg-accent { color: #8B5CF6; } /* Purple for Tainted Grail */
+        .border-tg-accent { border-color: #8B5CF6; }
+        .text-w3-accent { color: #10B981; } /* Green for Witcher 3 */
+        .border-w3-accent { border-color: #10B981; }
+        .text-f4-accent { color: #EF4444; } /* Red for Fallout 4 */
+        .border-f4-accent { border-color: #EF4444; }
+        
+        /* General hidden pages, controlled by JS */
+        [data-page] { display: none; }
+        .active-page { display: block; }
+    </style>
+</head>
+<body>
+
+    <header class="bg-[#0A0A0A] shadow-xl sticky top-0 z-10 border-b border-[#2A2A2A]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo links to the Home Page --><button onclick="showPage('home')" class="text-4xl font-extrabold text-white header-glow cursor-pointer tracking-wider">
+                Max Damage
+            </button>
+            <nav class="space-x-6">
+                <!-- Navigation links to individual game pages --><button onclick="showPage('tg-builds')" class="text-sm font-semibold text-tg-accent hover:text-white transition-colors px-3 py-2 rounded-lg btn-secondary">Tainted Grail</button>
+                <button onclick="showPage('w3-builds')" class="text-sm font-semibold text-w3-accent hover:text-white transition-colors px-3 py-2 rounded-lg btn-secondary">Witcher 3</button>
+                <button onclick="showPage('f4-builds')" class="text-sm font-semibold text-f4-accent hover:text-white transition-colors px-3 py-2 rounded-lg btn-secondary">Fallout 4</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Home Page --><section id="home-page" data-page="home">
+
+            <!-- Game Carousel Section (Image Only) --><div class="mt-8">
+                <h3 class="text-3xl sm:text-4xl font-bold mb-8 border-b-2 border-[#2A2A2A] pb-4">Featured RPG Worlds</h3>
+                
+                <div id="game-carousel-container" class="relative overflow-hidden rounded-xl bg-dark-card p-0">
+                    <div id="game-carousel-inner">
+                        
+                        <!-- Slide 1: Tainted Grail --><div class="carousel-item" data-game-code="tg" onclick="showPage('tg-builds')">
+                            <img src="https://placehold.co/1200x500/3730a3/ffffff?text=Tainted+Grail%3A+Fall+of+Avalon" alt="Tainted Grail: Fall of Avalon Cover" class="rounded-xl w-full h-auto object-cover max-h-[500px]" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/3730a3/ffffff?text=Tainted+Grail%3A+Fall+of+Avalon';">
+                            <div class="overlay">
+                                <span class="text-xl sm:text-4xl font-extrabold text-white text-shadow-lg tracking-wide">Tainted Grail: Fall of Avalon</span>
+                                <span class="mt-2 text-sm sm:text-lg text-gray-300 text-shadow-lg">Discover the most potent Wyrdhunter builds.</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2: The Witcher 3 --><div class="carousel-item" data-game-code="w3" onclick="showPage('w3-builds')">
+                            <img src="https://placehold.co/1200x500/065f46/ffffff?text=The+Witcher+3%3A+Wild+Hunt" alt="Witcher 3 Cover" class="rounded-xl w-full h-auto object-cover max-h-[500px]" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/065f46/ffffff?text=The+Witcher+3%3A+Wild+Hunt';">
+                            <div class="overlay">
+                                <span class="text-xl sm:text-4xl font-extrabold text-white text-shadow-lg tracking-wide">The Witcher 3: Wild Hunt</span>
+                                <span class="mt-2 text-sm sm:text-lg text-gray-300 text-shadow-lg">Master combat, signs, and alchemy.</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 3: Fallout 4 --><div class="carousel-item" data-game-code="f4" onclick="showPage('f4-builds')">
+                            <img src="https://placehold.co/1200x500/b91c1c/ffffff?text=Fallout+4" alt="Fallout 4 Cover" class="rounded-xl w-full h-auto object-cover max-h-[500px]" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/b91c1c/ffffff?text=Fallout+4';">
+                            <div class="overlay">
+                                <span class="text-xl sm:text-4xl font-extrabold text-white text-shadow-lg tracking-wide">Fallout 4</span>
+                                <span class="mt-2 text-sm sm:text-lg text-gray-300 text-shadow-lg">Survive the wasteland with optimized SPECIAL builds.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carousel Controls --><button id="prev-btn" class="carousel-control-arrow absolute left-0 top-1/2 transform -translate-y-1/2 bg-black/60 hover:bg-purple-700 p-3 rounded-r-xl transition-colors z-20 focus:outline-none">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <button id="next-btn" class="carousel-control-arrow absolute right-0 top-1/2 transform -translate-y-1/2 bg-black/60 hover:bg-purple-700 p-3 rounded-l-xl transition-colors z-20 focus:outline-none">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+
+                    <!-- Indicators --><div id="carousel-indicators" class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                        <!-- Indicators will be populated by JS --></div>
+                </div>
+            </div>
+        
+            <!-- Games Section (Below Carousel) --><div class="mt-16">
+                <h3 class="text-3xl sm:text-4xl font-bold mb-8 border-b-2 border-[#2A2A2A] pb-4">Explore Our Games</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Game Card 1: Tainted Grail --><div class="gaming-card p-6 rounded-xl text-center cursor-pointer hover:border-tg-accent flex flex-col justify-between" onclick="showPage('tg-builds')">
+                        <div>
+                            <img src="https://placehold.co/300x150/3730a3/ffffff?text=Tainted+Grail%3A+Fall+of+Avalon" alt="Tainted Grail: Fall of Avalon Logo" class="w-full h-auto rounded-lg mb-4 opacity-80 transition-opacity mx-auto">
+                            <h4 class="text-2xl font-bold text-tg-accent">Tainted Grail: Fall of Avalon</h4>
+                            <p class="text-sm text-gray-400 mt-2">Find powerful synergies for every Wyrdhunter class in this rogue-lite RPG.</p>
+                        </div>
+                        <button class="mt-6 btn-primary text-white py-2 px-6 text-sm rounded-lg">View Builds</button>
+                    </div>
+
+                    <!-- Game Card 2: Witcher 3 --><div class="gaming-card p-6 rounded-xl text-center cursor-pointer hover:border-w3-accent flex flex-col justify-between" onclick="showPage('w3-builds')">
+                        <div>
+                            <img src="https://placehold.co/300x150/065f46/ffffff?text=The+Witcher+3" alt="Witcher 3 Logo" class="w-full h-auto rounded-lg mb-4 opacity-80 transition-opacity mx-auto">
+                            <h4 class="text-2xl font-bold text-w3-accent">The Witcher 3: Wild Hunt</h4>
+                            <p class="text-sm text-gray-400 mt-2">Alchemy, Sign, and Combat builds for Death March difficulty and New Game Plus.</p>
+                        </div>
+                        <button class="mt-6 btn-primary text-white py-2 px-6 text-sm rounded-lg">View Builds</button>
+                    </div>
+
+                    <!-- Game Card 3: Fallout 4 --><div class="gaming-card p-6 rounded-xl text-center cursor-pointer hover:border-f4-accent flex flex-col justify-between" onclick="showPage('f4-builds')">
+                        <div>
+                            <img src="https://placehold.co/300x150/b91c1c/ffffff?text=Fallout+4" alt="Fallout 4 Logo" class="w-full h-auto rounded-lg mb-4 opacity-80 transition-opacity mx-auto">
+                            <h4 class="text-2xl font-bold text-f4-accent">Fallout 4</h4>
+                            <p class="text-sm text-gray-400 mt-2">Optimized S.P.E.C.I.A.L. allocation and perk paths for the Commonwealth.</p>
+                        </div>
+                        <button class="mt-6 btn-primary text-white py-2 px-6 text-sm rounded-lg">View Builds</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Tainted Grail: Fall of Avalon Builds Page --><section id="tg-builds-page" data-page="tg-builds">
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-8 text-tg-accent border-b-2 border-[#2A2A2A] pb-4">Tainted Grail: Fall of Avalon Builds</h2>
+            <div id="tg-build-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Tainted Grail Builds will be inserted here by JavaScript --></div>
+        </section>
+
+        <!-- The Witcher 3: Wild Hunt Builds Page --><section id="w3-builds-page" data-page="w3-builds">
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-8 text-w3-accent border-b-2 border-[#2A2A2A] pb-4">The Witcher 3: Wild Hunt Builds</h2>
+            <div id="w3-build-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Witcher 3 Builds will be inserted here by JavaScript --></div>
+        </section>
+
+        <!-- Fallout 4 Builds Page --><section id="f4-builds-page" data-page="f4-builds">
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-8 text-f4-accent border-b-2 border-[#2A2A2A] pb-4">Fallout 4 Builds</h2>
+            <div id="f4-build-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Fallout 4 Builds will be inserted here by JavaScript --></div>
+        </section>
+
+        <!-- Build Detail Page (The Core Content) --><section id="build-detail-page" data-page="detail">
+            <!-- Dynamic content will be injected here --><div id="build-content">
+                <!-- Back button updated to point to the specific game list dynamically --><button id="back-to-list-btn" onclick="showPage('tg-builds')" class="text-sm text-gray-400 hover:text-white transition-colors mb-6 inline-flex items-center btn-secondary px-4 py-2 rounded-lg">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Back to Builds List
+                </button>
+
+                <div class="build-detail-header p-6 sm:p-8 rounded-xl mb-8">
+                    <span id="detail-game-title" class="text-xs sm:text-sm font-semibold text-gray-400 bg-gray-800 px-3 py-1 rounded-full mb-3 inline-block uppercase tracking-wide">Tainted Grail: Fall of Avalon</span>
+                    <h2 id="detail-build-title" class="text-4xl sm:text-5xl font-extrabold text-white leading-tight">The Guardian Tank</h2>
+                    <p id="detail-build-summary" class="mt-3 text-gray-300 text-lg">An unyielding defender focused on high block value, health regeneration, and resource efficiency.</p>
+                    <div class="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+                        <span class="bg-gray-800 text-purple-300 p-2 rounded-lg border border-gray-700">Class: Wyrdhunter / Shieldmaiden</span>
+                        <span class="bg-gray-800 text-purple-300 p-2 rounded-lg border border-gray-700">Role: Frontline Tank</span>
+                        <span class="bg-gray-800 text-purple-300 p-2 rounded-lg border border-gray-700">Difficulty: 3/5 (Medium)</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Left Column: Core Mechanics --><div class="lg:col-span-2 space-y-8">
+                        
+                        <!-- Stats Section (Tainted Grail - Example Stats) --><div class="gaming-card p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[#2A2A2A] pb-3">I. Core Attributes & Stats</h3>
+                            <p class="text-gray-400 mb-5 text-base">Focus on Resilience for block and survivability, with just enough Wrath for key attack cards.</p>
+                            <div id="detail-stats-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                <!-- Stats injected here -->
+                            </div>
+                        </div>
+
+                        <!-- Skills/Perks Section (Tainted Grail - Example Progression) --><div class="gaming-card p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[#2A2A2A] pb-3">II. Skills & Progression Path</h3>
+                            <ul id="detail-progression-list" class="space-y-4">
+                                <!-- Progression injected here -->
+                            </ul>
+                        </div>
+                        
+                        <!-- Gameplay Section (Tainted Grail - Example Rotation) --><div class="gaming-card p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[#2A2A2A] pb-3">III. Gameplay & Combat Rotation</h3>
+                            <ol id="detail-gameplay-list" class="list-decimal list-inside space-y-3 text-gray-300 pl-4">
+                                <!-- Gameplay injected here -->
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Gear and Media --><div class="space-y-8">
+                        
+                        <!-- Gear Section (Tainted Grail - Example Gear) --><div class="gaming-card p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[#2A2A2A] pb-3">IV. Recommended Gear</h3>
+                            <ul id="detail-gear-list" class="space-y-3 text-gray-300">
+                                <!-- Gear injected here -->
+                            </ul>
+                        </div>
+
+                        <!-- Build Video Placeholder --><div class="gaming-card p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[#2A2A2A] pb-3">Video Guide</h3>
+                            <div class="w-full bg-black border border-gray-700 rounded-lg aspect-video flex items-center justify-center">
+                                <span class="text-gray-500 text-lg">Video Placeholder (Embed YouTube here)</span>
+                            </div>
+                        </div>
+
+                        <!-- Author/Source --><div class="gaming-card p-6 rounded-xl text-center">
+                            <p class="text-gray-400 text-sm mb-2">Build Created by: <span class="text-purple-400 font-semibold">The Archon</span></p>
+                            <p class="text-gray-400 text-sm">Last Updated: <span class="text-white font-semibold">Nov 23, 2025 (Patch 5.1)</span></p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Data structure for all build cards and detail pages
+        const allBuilds = [
+            // Tainted Grail: Fall of Avalon Builds
+            { 
+                title: 'Guardian Tank', 
+                gameCode: 'tg', 
+                gameTitle: 'Tainted Grail: Fall of Avalon', 
+                classRole: 'Wyrdhunter | Frontline Tank', 
+                summary: 'Unstoppable frontline blocker for high difficulty runs.',
+                difficulty: 'Medium', survivability: 'S-Tier',
+                detail: {
+                    class: "Wyrdhunter / Shieldmaiden",
+                    role: "Frontline Tank",
+                    stats: { RESILIENCE: 3, WRATH: 1, FOCUS: 0, HEALTH: 200, BLOCK: 80, ENERGY: 4, DRAW: 5 },
+                    gear: [
+                        "Weapon: Ancient Shield (Focus on Block %)",
+                        "Armor: Guardian Plate (High Armor Value)",
+                        "Amulet: Sigil of Regeneration (+HP Regen per turn)",
+                        "Runes: Strength & Resilience Runes",
+                        "Consumables: Wyrdness Ward Potions"
+                    ],
+                    progression: [
+                        "Early Game (Wrath Card Focus): Acquire high block cards and passive block effects. Look for Shield Bash and Taunt.",
+                        "Mid Game (Resilience Focus): Invest heavily in the Resilience passive tree for damage reduction and Wyrdness immunity.",
+                        "Late Game (Regen Synergy): Search for runes and items that convert Block into healing or passive damage."
+                    ],
+                    gameplay: [
+                        "**Prioritize:** Always play block cards first. Use cards with the \"Retain\" keyword to save resources for high-damage turns.",
+                        "**Damage:** Your damage comes from passive block effects (like spikes) or Wyrdhunter-specific damage cards that scale with Resilience.",
+                        "**Defense:** If block is low, use Taunt or defensive potions. Never rely on raw HP."
+                    ]
+                }
+            },
+            { 
+                title: 'Wrathful Seer', 
+                gameCode: 'tg', 
+                gameTitle: 'Tainted Grail: Fall of Avalon', 
+                classRole: 'Seer | Ability Burst DPS', 
+                summary: 'High focus on ability burst damage with minimal defenses.',
+                difficulty: 'High', survivability: 'C-Tier',
+                detail: {
+                    class: "Seer / Combat Mastery",
+                    role: "Ability Burst DPS",
+                    stats: { RESILIENCE: 0, WRATH: 2, FOCUS: 2, HEALTH: 100, BLOCK: 10, ENERGY: 5, DRAW: 6 },
+                    gear: [
+                        "Weapon: Wyrd Blade (Focus on Damage)",
+                        "Armor: Light Mage Robes (Focus on Focus/Energy)",
+                        "Amulet: Sigil of Power (+Damage per turn)",
+                        "Runes: Focus & Wrath Runes",
+                        "Consumables: Essence Potions"
+                    ],
+                    progression: [
+                        "Early Game (Focus Card Generation): Build up Focus quickly with low-cost cards. Prioritize Wyrdness generation.",
+                        "Mid Game (Burst Setup): Acquire high damage Focus expenditure cards. Look for cards that refund Wyrdness.",
+                        "Late Game (AoE Dominance): Aim for relics and passives that convert excess Wyrdness into AoE damage or card draw."
+                    ],
+                    gameplay: [
+                        "**Setup:** Use low-cost cards to generate Wyrdness. Keep a mental track of your Wyrdness level.",
+                        "**Burst:** Unleash high-cost, high-damage abilities once Wyrdness is maxed."
+                    ]
+                }
+            },
+            // The Witcher 3: Wild Hunt Builds
+            { 
+                title: 'Alchemist Swordsman', 
+                gameCode: 'w3', 
+                gameTitle: 'The Witcher 3: Wild Hunt', 
+                classRole: 'Heavy Attack/Alchemy', 
+                summary: 'Crit-focused build combining heavy attack power with superior toxicity management.',
+                difficulty: 'High', survivability: 'A-Tier',
+                detail: {
+                    class: "Swordsman / Alchemist",
+                    role: "Melee DPS",
+                    stats: { ATTACK: 300, SIGN: 50, TOXICITY: 250, HEALTH: 1500, ADRENALINE: 5 },
+                    gear: [
+                        "Weapons: Grandmaster Ursine Set (Heavy Attack Focus)",
+                        "Armor: Grandmaster Manticore Set (Toxicity Focus)",
+                        "Potions: Decoction of Ekhidna, Toad's Decoction",
+                        "Skills: Synergy, Killing Spree, Razor Focus"
+                    ],
+                    progression: [
+                        "Level 1-10: Invest in combat basics and the first few levels of Gourmet/Acquired Tolerance.",
+                        "Level 11-20: Focus on Alchemy's toxicity management tree (Synergy, Frenzy).",
+                        "Level 21+: Max out combat skills like Rend and Whirl, ensuring maximum toxicity level is utilized."
+                    ],
+                    gameplay: [
+                        "**Pre-Combat:** Consume all desired decoctions and potions, maximizing toxicity without crossing the limit.",
+                        "**Combat:** Open with a fast attack combo, use Rend for armored enemies, and keep Quen active for safety.",
+                        "**Sustained Damage:** Use the toxicity from potions to boost critical hit chance and attack power."
+                    ]
+                }
+            },
+            { 
+                title: 'Master of Signs', 
+                gameCode: 'w3', 
+                gameTitle: 'The Witcher 3: Wild Hunt', 
+                classRole: 'Signs/Magic Caster', 
+                summary: 'Focuses on maximum Sign Intensity for devastating AoE magic and crowd control.',
+                difficulty: 'Medium', survivability: 'B-Tier',
+                detail: {
+                    class: "Signs / Magic Focus",
+                    role: "Ranged Caster",
+                    stats: { ATTACK: 100, SIGN: 400, TOXICITY: 50, HEALTH: 1200, ADRENALINE: 1 },
+                    gear: [
+                        "Weapons: Aerondight Sword (Damage/Sign Bonus)",
+                        "Armor: Grandmaster Griffin Set (Sign Intensity Focus)",
+                        "Potions: Petri's Philter",
+                        "Skills: Yrden Intensity, Active Shield, Exploding Shield"
+                    ],
+                    progression: [
+                        "Level 1-10: Max out Quen for survivability and Axii for dialogue options.",
+                        "Level 11-20: Focus on Igni (Melt Armor) and Aard (Sweep/Shockwave).",
+                        "Level 21+: Max out the entire Sign intensity tree and utilize Sign Glyphs for specialized effects."
+                    ],
+                    gameplay: [
+                        "**Crowd Control:** Use Northern Wind bomb, then chain-cast Aard/Yrden to keep enemies locked down.",
+                        "**Damage:** Use Igni (Firestream) for concentrated damage on single targets.",
+                        "**Defense:** Rely exclusively on Active Shield Quen; avoid getting hit."
+                    ]
+                }
+            },
+            // Fallout 4 Builds
+            { 
+                title: 'VATS Sniper', 
+                gameCode: 'f4', 
+                gameTitle: 'Fallout 4', 
+                classRole: 'Perception/Agility', 
+                summary: 'Eliminate targets from stealth using chain critical hits in VATS.',
+                difficulty: 'Low', survivability: 'A-Tier',
+                detail: {
+                    class: "Stealth / Commando",
+                    role: "Long-Range DPS",
+                    stats: { S: 1, P: 10, E: 3, C: 3, I: 3, A: 9, L: 9 }, // S.P.E.C.I.A.L.
+                    gear: [
+                        "Weapon: Suppressed Sniper Rifle (Calibrated Powerful Receiver)",
+                        "Armor: Shadowed Combat Armor (Stealth Bonus)",
+                        "Perks: Sneak, Ninja, Critical Banker, Better Criticals",
+                        "Chems: PsychoJet (for panic situations)"
+                    ],
+                    progression: [
+                        "Early Game: Put all points into Perception and Agility. Grab Sneak and Rifleman immediately.",
+                        "Mid Game: Focus on Ninja and Gun Nut to mod your weapon.",
+                        "Late Game: Max out Luck perks like Critical Banker and Four Leaf Clover for maximum VATS chains."
+                    ],
+                    gameplay: [
+                        "**Detection:** Always move in sneak mode. Use terrain to your advantage to stay hidden.",
+                        "**Execution:** Enter VATS, target the head (or weakest spot), and trigger stored critical hits.",
+                        "**Survival:** If detected, use PsychoJet to slow time and retreat to safety."
+                    ]
+                }
+            },
+            { 
+                title: 'Power Armor Brawler', 
+                gameCode: 'f4', 
+                gameTitle: 'Fallout 4', 
+                classRole: 'Strength/Endurance', 
+                summary: 'Unbreakable melee tank that shrugs off nuclear damage.',
+                difficulty: 'Medium', survivability: 'S-Tier',
+                detail: {
+                    class: "Melee / Tank",
+                    role: "Frontline Tank",
+                    stats: { S: 10, P: 1, E: 10, C: 1, I: 1, A: 1, L: 4 }, // S.P.E.C.I.A.L.
+                    gear: [
+                        "Weapon: Super Sledge (Heavy Damage)",
+                        "Armor: X-01 Power Armor (Max Defense)",
+                        "Perks: Rooted, Pain Train, Nuclear Physicist",
+                        "Chems: Buffout, Med-X (for pre-combat buff)"
+                    ],
+                    progression: [
+                        "Early Game: Focus on Strength and Endurance. Grab Armorer and Big Leagues.",
+                        "Mid Game: Invest in Pain Train and Rooted for combat utility.",
+                        "Late Game: Max out Nuclear Physicist (for fusion core duration) and Toughness."
+                    ],
+                    gameplay: [
+                        "**Engagement:** Sprint directly into enemies to trigger Pain Train knockdown.",
+                        "**Combat:** Use a charged heavy attack with the Super Sledge. Don't worry about damage; your armor protects you.",
+                        "**Maintenance:** Keep a stockpile of Fusion Cores and use Buffout/Med-X before major fights."
+                    ]
+                }
+            }
+        ];
+
+        // State to manage the active page and last viewed game
+        let currentSlide = 0;
+        const totalSlides = 3; 
+        let lastGamePage = 'tg-builds'; 
+
+        // Function to switch visible page
+        function showPage(pageId) {
+            document.querySelectorAll('[data-page]').forEach(page => {
+                page.classList.remove('active-page');
+                page.style.display = 'none'; // Ensure elements are hidden for true toggle
+            });
+            const targetPage = document.getElementById(`${pageId}-page`);
+            if (targetPage) {
+                targetPage.classList.add('active-page');
+                targetPage.style.display = 'block';
+
+                if (pageId.endsWith('-builds')) {
+                    lastGamePage = pageId; // Update the last viewed game list
+                } else if (pageId === 'detail') {
+                    // Initialize detail view if loaded directly (e.g., via hard link or initial click)
+                    // The initial build is set on DOMContentLoaded. We only show the detail page here.
+                }
+                window.scrollTo(0, 0); // Scroll to top on page switch
+            }
+        }
+
+        // CAROUSEL FUNCTIONS
+        function updateCarousel() {
+            const inner = document.getElementById('game-carousel-inner');
+            const firstItem = inner.querySelector('.carousel-item');
+            if (!firstItem) return;
+
+            const itemWidth = firstItem.clientWidth;
+            
+            // Calculate the required translation
+            const offset = -currentSlide * itemWidth;
+            inner.style.transform = `translateX(${offset}px)`;
+            
+            updateIndicators();
+        }
+
+        function moveCarousel(direction) {
+            currentSlide += direction;
+
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0; // Loop back to start
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1; // Loop back to end
+            }
+
+            updateCarousel();
+        }
+
+        function updateIndicators() {
+            const indicatorsContainer = document.getElementById('carousel-indicators');
+            indicatorsContainer.innerHTML = '';
+            
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = `w-3 h-3 rounded-full mx-1 cursor-pointer transition-colors carousel-indicator ${i === currentSlide ? 'active' : 'bg-gray-500 hover:bg-gray-300'}`;
+                indicator.setAttribute('data-slide-to', i);
+                indicator.onclick = () => goToSlide(i);
+                indicatorsContainer.appendChild(indicator);
+            }
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Function to render the build list dynamically
+        function renderBuildList() {
+            const lists = {
+                'tg': document.getElementById('tg-build-list'),
+                'w3': document.getElementById('w3-build-list'),
+                'f4': document.getElementById('f4-build-list')
+            };
+
+            // Clear previous content
+            Object.values(lists).forEach(list => list ? list.innerHTML = '' : null);
+
+            allBuilds.forEach(build => {
+                // Determine accent color class based on game code
+                let accentClass = '';
+                if (build.gameCode === 'tg') accentClass = 'text-tg-accent';
+                else if (build.gameCode === 'w3') accentClass = 'text-w3-accent';
+                else if (build.gameCode === 'f4') accentClass = 'text-f4-accent';
+                
+                const cardHtml = `
+                    <div class="build-card gaming-card rounded-xl p-4 cursor-pointer hover:border-tg-accent" data-game="${build.gameCode}" onclick="showBuild('${build.title}', '${build.gameTitle}')">
+                        <h4 class="text-xl font-bold ${accentClass}">${build.title}</h4>
+                        <p class="text-xs text-gray-400">${build.gameTitle} | ${build.classRole}</p>
+                        <p class="text-sm text-gray-300 mt-2">${build.summary}</p>
+                        <div class="flex justify-between items-center mt-3 text-sm border-t border-[#2A2A2A] pt-2">
+                            <span class="text-gray-400">Difficulty: <span class="font-semibold text-yellow-300">${build.difficulty}</span></span>
+                            <span class="text-gray-400">Survivability: <span class="font-semibold text-green-400">${build.survivability}</span></span>
+                        </div>
+                    </div>
+                `;
+                if (lists[build.gameCode]) {
+                    lists[build.gameCode].insertAdjacentHTML('beforeend', cardHtml);
+                }
+            });
+        }
+        
+        // BUILD DETAIL FUNCTIONS
+        function showBuild(buildTitle, gameTitle) {
+            const buildData = allBuilds.find(b => b.title === buildTitle && b.gameTitle === gameTitle);
+            if (!buildData || !buildData.detail) return; // Guard clause
+
+            const buildContent = buildData.detail;
+            
+            // Set the game page ID for the back button
+            const gameCode = buildData.gameCode;
+            lastGamePage = gameCode + '-builds'; // e.g., 'tg-builds'
+
+            // Determine primary accent class for the detail view
+            let accentClass = 'text-tg-accent'; 
+            if (gameCode === 'tg') accentClass = 'text-tg-accent';
+            else if (gameCode === 'w3') accentClass = 'text-w3-accent';
+            else if (gameCode === 'f4') accentClass = 'text-f4-accent';
+
+            // 1. Update the static titles and summaries
+            document.getElementById('detail-game-title').textContent = gameTitle;
+            document.getElementById('detail-build-title').textContent = buildTitle;
+            document.getElementById('detail-build-summary').textContent = buildData.summary;
+
+            // 2. Update accent color in headers
+            document.querySelectorAll('#build-detail-page .gaming-card h3').forEach(h3 => {
+                h3.className = h3.className.replace(/text-(tg|w3|f4)-accent/g, '').trim() + ` ${accentClass}`;
+            });
+
+            // 3. Re-generate stat badges
+            const statsDiv = document.getElementById('detail-stats-grid');
+            if (statsDiv) {
+                // Map stat object into HTML div structure
+                statsDiv.innerHTML = Object.entries(buildContent.stats || {}).map(([stat, value]) => `
+                    <div class="stat-badge flex justify-between items-center">
+                        <span class="font-medium text-gray-300">${stat.toUpperCase()}</span>
+                        <span class="text-2xl font-extrabold text-yellow-300">${value}</span>
+                    </div>
+                `).join('');
+            }
+
+            // 4. Re-generate progression list
+            const progressionList = document.getElementById('detail-progression-list');
+            if (progressionList) {
+                progressionList.innerHTML = (buildContent.progression || []).map(item => {
+                    const parts = item.split(':');
+                    const title = parts[0];
+                    const description = parts.slice(1).join(':').trim(); // handles case where description might contain a colon
+
+                    return `
+                        <li class="p-4 bg-gray-900 rounded-lg border border-gray-700">
+                            <span class="font-bold text-green-400">${title}:</span> ${description}
+                        </li>
+                    `;
+                }).join('');
+            }
+            
+            // 5. Re-generate gameplay list
+            const gameplayList = document.getElementById('detail-gameplay-list');
+            if (gameplayList) {
+                gameplayList.innerHTML = (buildContent.gameplay || []).map(item => `
+                    <li>${item}</li>
+                `).join('');
+            }
+
+            // 6. Re-generate gear list 
+            const gearList = document.getElementById('detail-gear-list');
+            if (gearList) {
+                // Map gear array into HTML list structure
+                gearList.innerHTML = (buildContent.gear || []).map(item => {
+                    // Splits "Title: Description"
+                    const parts = item.split(':');
+                    const title = parts[0];
+                    const description = parts.slice(1).join(':').trim();
+                    return `
+                        <li class="font-semibold text-yellow-300">${title}: <span class="text-white">${description}</span></li>
+                    `;
+                }).join('');
+            }
+            
+            // 7. Update the secondary class/role metadata based on dynamic data
+            const metaDiv = document.querySelector('#build-detail-page .build-detail-header .mt-6');
+            if (metaDiv) {
+                // Ensure correct accent color for the text inside the badges
+                const textColorClass = gameCode === 'tg' ? 'text-purple-300' : (gameCode === 'w3' ? 'text-green-300' : 'text-red-300');
+                
+                metaDiv.innerHTML = `
+                    <span class="bg-gray-800 ${textColorClass} p-2 rounded-lg border border-gray-700">Class: ${buildContent.class}</span>
+                    <span class="bg-gray-800 ${textColorClass} p-2 rounded-lg border border-gray-700">Role: ${buildContent.role}</span>
+                    <span class="bg-gray-800 ${textColorClass} p-2 rounded-lg border border-gray-700">Difficulty: ${buildData.difficulty}</span>
+                `;
+            }
+            
+            // 8. Update back button action to go to the correct game page
+            const backBtn = document.getElementById('back-to-list-btn');
+            if (backBtn) {
+                backBtn.onclick = () => showPage(lastGamePage);
+                // Optionally update button text to be more specific
+                backBtn.childNodes[1].nodeValue = ' Back to ' + gameTitle + ' Builds'; // Update the text node after the SVG
+            }
+
+
+            // 9. Switch to the detail page
+            showPage('detail');
+        }
+
+        // Initialize the page view
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBuildList();
+            
+            // Carousel initialization
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            if (prevBtn && nextBtn) {
+                prevBtn.onclick = () => moveCarousel(-1);
+                nextBtn.onclick = () => moveCarousel(1);
+            }
+            window.addEventListener('resize', updateCarousel);
+            
+            updateCarousel();
+            // Set the home page as the default active page
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
