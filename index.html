@@ -129,12 +129,20 @@
         /* General hidden pages, controlled by JS */
         [data-page] { display: none; }
         .active-page { display: block; }
+        
+        /* FIX: Ensure content stretches to 100% width of the embedded iframe */
+        .page-content-wrapper {
+            max-width: none; /* Override fixed max-width */
+            margin-left: 0;
+            margin-right: 0;
+        }
     </style>
 </head>
 <body>
 
     <header class="bg-[#0A0A0A] shadow-xl sticky top-0 z-10 border-b border-[#2A2A2A]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+        <!-- FIX: Removed max-w-7xl and mx-auto for fluid width header content -->
+        <div class="page-content-wrapper w-full px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
             <!-- Logo links to the Home Page --><button onclick="showPage('home')" class="text-4xl font-extrabold text-white header-glow cursor-pointer tracking-wider">
                 Max Damage
             </button>
@@ -146,7 +154,8 @@
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+    <!-- FIX: Removed max-w-7xl and mx-auto for fluid width main content -->
+    <main class="page-content-wrapper w-full p-4 sm:p-6 lg:p-8">
 
         <!-- Home Page --><section id="home-page" data-page="home">
 
