@@ -10,7 +10,7 @@
         /* Custom styles for a modern, darker gaming feel */
         body {
             font-family: 'Roboto', sans-serif;
-            background-color: #0A0A0A; /* Very dark background */
+            background-color: rgba(0, 0, 0, 0.95); /* Deepest Transparent Black */
             color: #E0E0E0; /* Light gray text */
             line-height: 1.6;
         }
@@ -21,9 +21,14 @@
         .header-glow {
             text-shadow: 0 0 8px rgba(107, 70, 193, 0.6); /* Soft purple glow */
         }
-        .bg-dark-card {
-            background-color: #1A1A1A; /* Dark card background */
-            border: 1px solid #2A2A2A; /* Subtle border */
+        
+        /* Transparent, distinct dark shades for clear layering */
+        .bg-dark-card, .gaming-card {
+            background-color: rgba(20, 20, 20, 0.7); /* Card Layer: More prominent transparent dark gray */
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle white border */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Stronger shadow */
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px); /* Frosted glass effect */
         }
         .btn-primary {
             background-color: #6B46C1; /* Accent purple */
@@ -37,37 +42,36 @@
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
         }
         .btn-secondary {
-            background-color: #2A2A2A;
+            background-color: rgba(10, 10, 10, 0.8); /* Same as header for cohesion */
             color: #E0E0E0;
-            border: 1px solid #4A4A4A;
+            border: 1px solid rgba(255, 255, 255, 0.15); /* Stronger transparent border */
             transition: all 0.2s ease-in-out;
+            backdrop-filter: blur(2px); /* Subtle blur for buttons */
         }
         .btn-secondary:hover {
-            background-color: #3A3A3A;
+            background-color: rgba(107, 70, 193, 0.2); /* Transparent purple hover effect */
             border-color: #6B46C1;
         }
 
-        .gaming-card {
-            background-color: #1A1A1A; /* Dark card background */
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-            border: 1px solid #2A2A2A;
-        }
         .gaming-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(107, 70, 193, 0.2); /* Subtle purple glow on hover */
+            box-shadow: 0 8px 20px rgba(107, 70, 193, 0.3); /* Stronger purple glow on hover */
             border-color: #6B46C1;
         }
 
         .build-detail-header {
-            background: linear-gradient(90deg, #1A1A1A, #2A2A2A); /* Subtle gradient for header */
+            /* Using two distinct transparent shades for the header gradient */
+            background: linear-gradient(90deg, rgba(10, 10, 10, 0.8), rgba(20, 20, 20, 0.7)); 
             border-bottom: 2px solid #6B46C1; /* Accent line */
+            backdrop-filter: blur(4px);
         }
+        /* Inner detail elements for max readability, almost opaque */
         .stat-badge {
-            background-color: #2A2A2A;
+            background-color: rgba(0, 0, 0, 0.9); /* Almost opaque black */
             border-left: 3px solid #D69E2E; /* Gold accent */
             padding: 0.75rem 1rem;
             border-radius: 0.5rem;
+            backdrop-filter: blur(2px);
         }
         
         /* Carousel specific styles */
@@ -77,28 +81,28 @@
         }
         .carousel-item {
             flex-shrink: 0;
-            width: 100%; /* Each slide takes up the full width of the container */
+            width: 100%; 
             box-sizing: border-box;
-            position: relative; /* Needed for the overlay */
+            position: relative; 
         }
         .carousel-item img {
-            filter: brightness(0.7); /* Slightly dim images for text readability */
+            filter: brightness(0.6); 
             transition: filter 0.3s ease-in-out;
         }
         .carousel-item:hover img {
-            filter: brightness(0.9); /* Brighten on hover */
+            filter: brightness(0.8); 
         }
         .overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 50%); /* Gradient overlay */
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 50%); /* Opaque black gradient */
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-end; /* Align text to bottom */
-            opacity: 1; /* Always visible for text */
+            justify-content: flex-end; 
+            opacity: 1; 
             transition: background 0.3s, opacity 0.3s;
-            border-radius: 0.75rem; /* Matches gaming-card rounding */
+            border-radius: 0.75rem; 
             padding-bottom: 2rem;
         }
         .text-shadow-lg {
@@ -109,9 +113,9 @@
             border: 1px solid #8B5CF6;
         }
         .carousel-control-arrow {
-            background-color: rgba(0,0,0,0.6);
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255,255,255,0.1);
+            background-color: rgba(0, 0, 0, 0.7); /* Transparent black for arrows */
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(6px); /* Stronger blur for arrows */
         }
         .carousel-control-arrow:hover {
             background-color: #6B46C1;
@@ -119,11 +123,11 @@
         }
 
         /* Utility classes for game-specific colors */
-        .text-tg-accent { color: #8B5CF6; } /* Purple for Tainted Grail */
+        .text-tg-accent { color: #8B5CF6; } 
         .border-tg-accent { border-color: #8B5CF6; }
-        .text-w3-accent { color: #10B981; } /* Green for Witcher 3 */
+        .text-w3-accent { color: #10B981; } 
         .border-w3-accent { border-color: #10B981; }
-        .text-f4-accent { color: #EF4444; } /* Red for Fallout 4 */
+        .text-f4-accent { color: #EF4444; } 
         .border-f4-accent { border-color: #EF4444; }
         
         /* General hidden pages, controlled by JS */
@@ -132,40 +136,68 @@
         
         /* FIX: Ensure content stretches to 100% width of the embedded iframe */
         .page-content-wrapper {
-            max-width: none; /* Override fixed max-width */
+            max-width: none; 
             margin-left: 0;
             margin-right: 0;
+        }
+        
+        /* Utility classes replacement */
+        .bg-badge {
+            background-color: rgba(0, 0, 0, 0.9); /* Almost opaque black for badges */
+            backdrop-filter: blur(2px);
+        }
+        /* Changed border for badges/meta to be softer but more visible */
+        .border-soft-gray {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Header specific color (Transparent black) */
+        .bg-header-transparent {
+            background-color: rgba(20, 20, 20, 0.8); /* Adjusted to be slightly lighter */
+            backdrop-filter: blur(4px);
         }
     </style>
 </head>
 <body>
 
-    <header class="bg-[#0A0A0A] shadow-xl sticky top-0 z-10 border-b border-[#2A2A2A]">
-        <!-- FIX: Removed max-w-7xl and mx-auto for fluid width header content -->
-        <div class="page-content-wrapper w-full px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <!-- Logo links to the Home Page --><button onclick="showPage('home')" class="text-4xl font-extrabold text-white header-glow cursor-pointer tracking-wider">
+    <header class="bg-header-transparent shadow-xl sticky top-0 z-10 border-b border-[rgba(255,255,255,0.1)]">
+        
+
+<div class="page-content-wrapper w-full px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            
+
+<button onclick="showPage('home')" class="text-4xl font-extrabold text-white header-glow cursor-pointer tracking-wider">
                 Max Damage
             </button>
             <nav class="space-x-6">
-                <!-- Navigation links to individual game pages --><button onclick="showPage('tg-builds')" class="text-sm font-semibold text-tg-accent hover:text-white transition-colors px-3 py-2 rounded-lg btn-secondary">Tainted Grail</button>
+                
+
+<button onclick="showPage('tg-builds')" class="text-sm font-semibold text-tg-accent hover:text-white transition-colors px-3 py-2 rounded-lg btn-secondary">Tainted Grail</button>
                 <button onclick="showPage('w3-builds')" class="text-sm font-semibold text-w3-accent hover:text-white transition-colors px-3 py-2 rounded-lg btn-secondary">Witcher 3</button>
                 <button onclick="showPage('f4-builds')" class="text-sm font-semibold text-f4-accent hover:text-white transition-colors px-3 py-2 rounded-lg btn-secondary">Fallout 4</button>
             </nav>
         </div>
     </header>
 
-    <!-- FIX: Removed max-w-7xl and mx-auto for fluid width main content -->
-    <main class="page-content-wrapper w-full p-4 sm:p-6 lg:p-8">
+    
 
-        <!-- Home Page --><section id="home-page" data-page="home">
+<main class="page-content-wrapper w-full p-4 sm:p-6 lg:p-8">
 
-            <!-- Game Carousel Section (Image Only) --><div class="mt-8">
-                <h3 class="text-3xl sm:text-4xl font-bold mb-8 border-b-2 border-[#2A2A2A] pb-4">Featured RPG Worlds</h3>
+        
+
+<section id="home-page" data-page="home">
+
+            
+
+<div class="mt-8">
+                <h3 class="text-3xl sm:text-4xl font-bold mb-8 border-b-2 border-[rgba(255,255,255,0.1)] pb-4">Featured RPG Worlds</h3>
                 
                 <div id="game-carousel-container" class="relative overflow-hidden rounded-xl bg-dark-card p-0">
                     <div id="game-carousel-inner">
                         
-                        <!-- Slide 1: Tainted Grail --><div class="carousel-item" data-game-code="tg" onclick="showPage('tg-builds')">
+                        
+
+<div class="carousel-item" data-game-code="tg" onclick="showPage('tg-builds')">
                             <img src="https://placehold.co/1200x500/3730a3/ffffff?text=Tainted+Grail%3A+Fall+of+Avalon" alt="Tainted Grail: Fall of Avalon Cover" class="rounded-xl w-full h-auto object-cover max-h-[500px]" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/3730a3/ffffff?text=Tainted+Grail%3A+Fall+of+Avalon';">
                             <div class="overlay">
                                 <span class="text-xl sm:text-4xl font-extrabold text-white text-shadow-lg tracking-wide">Tainted Grail: Fall of Avalon</span>
@@ -173,7 +205,9 @@
                             </div>
                         </div>
 
-                        <!-- Slide 2: The Witcher 3 --><div class="carousel-item" data-game-code="w3" onclick="showPage('w3-builds')">
+                        
+
+<div class="carousel-item" data-game-code="w3" onclick="showPage('w3-builds')">
                             <img src="https://placehold.co/1200x500/065f46/ffffff?text=The+Witcher+3%3A+Wild+Hunt" alt="Witcher 3 Cover" class="rounded-xl w-full h-auto object-cover max-h-[500px]" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/065f46/ffffff?text=The+Witcher+3%3A+Wild+Hunt';">
                             <div class="overlay">
                                 <span class="text-xl sm:text-4xl font-extrabold text-white text-shadow-lg tracking-wide">The Witcher 3: Wild Hunt</span>
@@ -181,7 +215,9 @@
                             </div>
                         </div>
                         
-                        <!-- Slide 3: Fallout 4 --><div class="carousel-item" data-game-code="f4" onclick="showPage('f4-builds')">
+                        
+
+<div class="carousel-item" data-game-code="f4" onclick="showPage('f4-builds')">
                             <img src="https://placehold.co/1200x500/b91c1c/ffffff?text=Fallout+4" alt="Fallout 4 Cover" class="rounded-xl w-full h-auto object-cover max-h-[500px]" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/b91c1c/ffffff?text=Fallout+4';">
                             <div class="overlay">
                                 <span class="text-xl sm:text-4xl font-extrabold text-white text-shadow-lg tracking-wide">Fallout 4</span>
@@ -190,43 +226,57 @@
                         </div>
                     </div>
 
-                    <!-- Carousel Controls --><button id="prev-btn" class="carousel-control-arrow absolute left-0 top-1/2 transform -translate-y-1/2 bg-black/60 hover:bg-purple-700 p-3 rounded-r-xl transition-colors z-20 focus:outline-none">
+                    
+
+<button id="prev-btn" class="carousel-control-arrow absolute left-0 top-1/2 transform -translate-y-1/2 bg-black/70 hover:bg-purple-700 p-3 rounded-r-xl transition-colors z-20 focus:outline-none">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                     </button>
-                    <button id="next-btn" class="carousel-control-arrow absolute right-0 top-1/2 transform -translate-y-1/2 bg-black/60 hover:bg-purple-700 p-3 rounded-l-xl transition-colors z-20 focus:outline-none">
+                    <button id="next-btn" class="carousel-control-arrow absolute right-0 top-1/2 transform -translate-y-1/2 bg-black/70 hover:bg-purple-700 p-3 rounded-l-xl transition-colors z-20 focus:outline-none">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                     </button>
 
-                    <!-- Indicators --><div id="carousel-indicators" class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-                        <!-- Indicators will be populated by JS --></div>
+                    
+
+<div id="carousel-indicators" class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                        
+
+</div>
                 </div>
             </div>
         
-            <!-- Games Section (Below Carousel) --><div class="mt-16">
-                <h3 class="text-3xl sm:text-4xl font-bold mb-8 border-b-2 border-[#2A2A2A] pb-4">Explore Our Games</h3>
+            
+
+<div class="mt-16">
+                <h3 class="text-3xl sm:text-4xl font-bold mb-8 border-b-2 border-[rgba(255,255,255,0.1)] pb-4">Explore Our Games</h3>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     
-                    <!-- Game Card 1: Tainted Grail --><div class="gaming-card p-6 rounded-xl text-center cursor-pointer hover:border-tg-accent flex flex-col justify-between" onclick="showPage('tg-builds')">
+                    
+
+<div class="gaming-card p-6 rounded-xl text-center cursor-pointer hover:border-tg-accent flex flex-col justify-between" onclick="showPage('tg-builds')">
                         <div>
-                            <img src="https://placehold.co/300x150/3730a3/ffffff?text=Tainted+Grail%3A+Fall+of+Avalon" alt="Tainted Grail: Fall of Avalon Logo" class="w-full h-auto rounded-lg mb-4 opacity-80 transition-opacity mx-auto">
+                            <img src="https://placehold.co/300x150/3730a3/ffffff?text=Tainted+Grail%3A+Fall+of+Avalon" alt="Tainted Grail: Fall of Avalon Logo" class="w-full h-auto rounded-lg mb-4 opacity-95 transition-opacity mx-auto">
                             <h4 class="text-2xl font-bold text-tg-accent">Tainted Grail: Fall of Avalon</h4>
                             <p class="text-sm text-gray-400 mt-2">Find powerful synergies for every Wyrdhunter class in this rogue-lite RPG.</p>
                         </div>
                         <button class="mt-6 btn-primary text-white py-2 px-6 text-sm rounded-lg">View Builds</button>
                     </div>
 
-                    <!-- Game Card 2: Witcher 3 --><div class="gaming-card p-6 rounded-xl text-center cursor-pointer hover:border-w3-accent flex flex-col justify-between" onclick="showPage('w3-builds')">
+                    
+
+<div class="gaming-card p-6 rounded-xl text-center cursor-pointer hover:border-w3-accent flex flex-col justify-between" onclick="showPage('w3-builds')">
                         <div>
-                            <img src="https://placehold.co/300x150/065f46/ffffff?text=The+Witcher+3" alt="Witcher 3 Logo" class="w-full h-auto rounded-lg mb-4 opacity-80 transition-opacity mx-auto">
+                            <img src="https://placehold.co/300x150/065f46/ffffff?text=The+Witcher+3" alt="Witcher 3 Logo" class="w-full h-auto rounded-lg mb-4 opacity-95 transition-opacity mx-auto">
                             <h4 class="text-2xl font-bold text-w3-accent">The Witcher 3: Wild Hunt</h4>
                             <p class="text-sm text-gray-400 mt-2">Alchemy, Sign, and Combat builds for Death March difficulty and New Game Plus.</p>
                         </div>
                         <button class="mt-6 btn-primary text-white py-2 px-6 text-sm rounded-lg">View Builds</button>
                     </div>
 
-                    <!-- Game Card 3: Fallout 4 --><div class="gaming-card p-6 rounded-xl text-center cursor-pointer hover:border-f4-accent flex flex-col justify-between" onclick="showPage('f4-builds')">
+                    
+
+<div class="gaming-card p-6 rounded-xl text-center cursor-pointer hover:border-f4-accent flex flex-col justify-between" onclick="showPage('f4-builds')">
                         <div>
-                            <img src="https://placehold.co/300x150/b91c1c/ffffff?text=Fallout+4" alt="Fallout 4 Logo" class="w-full h-auto rounded-lg mb-4 opacity-80 transition-opacity mx-auto">
+                            <img src="https://placehold.co/300x150/b91c1c/ffffff?text=Fallout+4" alt="Fallout 4 Logo" class="w-full h-auto rounded-lg mb-4 opacity-95 transition-opacity mx-auto">
                             <h4 class="text-2xl font-bold text-f4-accent">Fallout 4</h4>
                             <p class="text-sm text-gray-400 mt-2">Optimized S.P.E.C.I.A.L. allocation and perk paths for the Commonwealth.</p>
                         </div>
@@ -237,25 +287,33 @@
             </div>
         </section>
 
-        <!-- Tainted Grail: Fall of Avalon Builds Page --><section id="tg-builds-page" data-page="tg-builds">
-            <h2 class="text-3xl sm:text-4xl font-extrabold mb-8 text-tg-accent border-b-2 border-[#2A2A2A] pb-4">Tainted Grail: Fall of Avalon Builds</h2>
+        
+
+<section id="tg-builds-page" data-page="tg-builds">
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-8 text-tg-accent border-b-2 border-[rgba(255,255,255,0.1)] pb-4">Tainted Grail: Fall of Avalon Builds</h2>
             <div id="tg-build-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 <!-- Tainted Grail Builds will be inserted here by JavaScript --></div>
         </section>
 
-        <!-- The Witcher 3: Wild Hunt Builds Page --><section id="w3-builds-page" data-page="w3-builds">
-            <h2 class="text-3xl sm:text-4xl font-extrabold mb-8 text-w3-accent border-b-2 border-[#2A2A2A] pb-4">The Witcher 3: Wild Hunt Builds</h2>
+        
+
+<section id="w3-builds-page" data-page="w3-builds">
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-8 text-w3-accent border-b-2 border-[rgba(255,255,255,0.1)] pb-4">The Witcher 3: Wild Hunt Builds</h2>
             <div id="w3-build-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 <!-- Witcher 3 Builds will be inserted here by JavaScript --></div>
         </section>
 
-        <!-- Fallout 4 Builds Page --><section id="f4-builds-page" data-page="f4-builds">
-            <h2 class="text-3xl sm:text-4xl font-extrabold mb-8 text-f4-accent border-b-2 border-[#2A2A2A] pb-4">Fallout 4 Builds</h2>
+        
+
+<section id="f4-builds-page" data-page="f4-builds">
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-8 text-f4-accent border-b-2 border-[rgba(255,255,255,0.1)] pb-4">Fallout 4 Builds</h2>
             <div id="f4-build-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 <!-- Fallout 4 Builds will be inserted here by JavaScript --></div>
         </section>
 
-        <!-- Build Detail Page (The Core Content) --><section id="build-detail-page" data-page="detail">
+        
+
+<section id="build-detail-page" data-page="detail">
             <!-- Dynamic content will be injected here --><div id="build-content">
                 <!-- Back button updated to point to the specific game list dynamically --><button id="back-to-list-btn" onclick="showPage('tg-builds')" class="text-sm text-gray-400 hover:text-white transition-colors mb-6 inline-flex items-center btn-secondary px-4 py-2 rounded-lg">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
@@ -263,13 +321,13 @@
                 </button>
 
                 <div class="build-detail-header p-6 sm:p-8 rounded-xl mb-8">
-                    <span id="detail-game-title" class="text-xs sm:text-sm font-semibold text-gray-400 bg-gray-800 px-3 py-1 rounded-full mb-3 inline-block uppercase tracking-wide">Tainted Grail: Fall of Avalon</span>
+                    <span id="detail-game-title" class="text-xs sm:text-sm font-semibold text-gray-400 bg-badge px-3 py-1 rounded-full mb-3 inline-block uppercase tracking-wide">Tainted Grail: Fall of Avalon</span>
                     <h2 id="detail-build-title" class="text-4xl sm:text-5xl font-extrabold text-white leading-tight">The Guardian Tank</h2>
                     <p id="detail-build-summary" class="mt-3 text-gray-300 text-lg">An unyielding defender focused on high block value, health regeneration, and resource efficiency.</p>
                     <div class="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
-                        <span class="bg-gray-800 text-purple-300 p-2 rounded-lg border border-gray-700">Class: Wyrdhunter / Shieldmaiden</span>
-                        <span class="bg-gray-800 text-purple-300 p-2 rounded-lg border border-gray-700">Role: Frontline Tank</span>
-                        <span class="bg-gray-800 text-purple-300 p-2 rounded-lg border border-gray-700">Difficulty: 3/5 (Medium)</span>
+                        <span class="bg-badge text-purple-300 p-2 rounded-lg border border-soft-gray">Class: Wyrdhunter / Shieldmaiden</span>
+                        <span class="bg-badge text-purple-300 p-2 rounded-lg border border-soft-gray">Role: Frontline Tank</span>
+                        <span class="bg-badge text-purple-300 p-2 rounded-lg border border-soft-gray">Difficulty: 3/5 (Medium)</span>
                     </div>
                 </div>
 
@@ -278,40 +336,37 @@
                     <!-- Left Column: Core Mechanics --><div class="lg:col-span-2 space-y-8">
                         
                         <!-- Stats Section (Tainted Grail - Example Stats) --><div class="gaming-card p-6 rounded-xl">
-                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[#2A2A2A] pb-3">I. Core Attributes & Stats</h3>
+                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[rgba(255,255,255,0.1)] pb-3">I. Core Attributes & Stats</h3>
                             <p class="text-gray-400 mb-5 text-base">Focus on Resilience for block and survivability, with just enough Wrath for key attack cards.</p>
                             <div id="detail-stats-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                                <!-- Stats injected here -->
-                            </div>
+                                <!-- Stats injected here --></div>
                         </div>
 
                         <!-- Skills/Perks Section (Tainted Grail - Example Progression) --><div class="gaming-card p-6 rounded-xl">
-                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[#2A2A2A] pb-3">II. Skills & Progression Path</h3>
+                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[rgba(255,255,255,0.1)] pb-3">II. Skills & Progression Path</h3>
                             <ul id="detail-progression-list" class="space-y-4">
-                                <!-- Progression injected here -->
-                            </ul>
+                                <!-- Progression injected here --></ul>
                         </div>
                         
                         <!-- Gameplay Section (Tainted Grail - Example Rotation) --><div class="gaming-card p-6 rounded-xl">
-                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[#2A2A2A] pb-3">III. Gameplay & Combat Rotation</h3>
+                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[rgba(255,255,255,0.1)] pb-3">III. Gameplay & Combat Rotation</h3>
                             <ol id="detail-gameplay-list" class="list-decimal list-inside space-y-3 text-gray-300 pl-4">
-                                <!-- Gameplay injected here -->
-                            </ol>
+                                <!-- Gameplay injected here --></ol>
                         </div>
+                        
+                        <!-- Gear Section (Tainted Grail - Example Gear) --><div class="gaming-card p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[rgba(255,255,255,0.1)] pb-3">IV. Recommended Gear</h3>
+                            <ul id="detail-gear-list" class="space-y-3 text-gray-300">
+                                <!-- Gear injected here --></ul>
+                        </div>
+
                     </div>
 
                     <!-- Right Column: Gear and Media --><div class="space-y-8">
                         
-                        <!-- Gear Section (Tainted Grail - Example Gear) --><div class="gaming-card p-6 rounded-xl">
-                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[#2A2A2A] pb-3">IV. Recommended Gear</h3>
-                            <ul id="detail-gear-list" class="space-y-3 text-gray-300">
-                                <!-- Gear injected here -->
-                            </ul>
-                        </div>
-
                         <!-- Build Video Placeholder --><div class="gaming-card p-6 rounded-xl">
-                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[#2A2A2A] pb-3">Video Guide</h3>
-                            <div class="w-full bg-black border border-gray-700 rounded-lg aspect-video flex items-center justify-center">
+                            <h3 class="text-2xl font-bold mb-5 text-tg-accent border-b border-[rgba(255,255,255,0.1)] pb-3">V. Video Guide</h3>
+                            <div class="w-full bg-black border border-[rgba(255,255,255,0.15)] rounded-lg aspect-video flex items-center justify-center">
                                 <span class="text-gray-500 text-lg">Video Placeholder (Embed YouTube here)</span>
                             </div>
                         </div>
@@ -509,7 +564,10 @@
                     ]
                 }
             }
-        ];
+        ]; // Correctly closing the main array
+
+        // Global state for current build
+        let currentDisplayedBuild = null;
 
         // State to manage the active page and last viewed game
         let currentSlide = 0;
@@ -529,14 +587,11 @@
 
                 if (pageId.endsWith('-builds')) {
                     lastGamePage = pageId; // Update the last viewed game list
-                } else if (pageId === 'detail') {
-                    // Initialize detail view if loaded directly (e.g., via hard link or initial click)
-                    // The initial build is set on DOMContentLoaded. We only show the detail page here.
                 }
                 window.scrollTo(0, 0); // Scroll to top on page switch
             }
         }
-
+        
         // CAROUSEL FUNCTIONS
         function updateCarousel() {
             const inner = document.getElementById('game-carousel-inner');
@@ -605,7 +660,7 @@
                         <h4 class="text-xl font-bold ${accentClass}">${build.title}</h4>
                         <p class="text-xs text-gray-400">${build.gameTitle} | ${build.classRole}</p>
                         <p class="text-sm text-gray-300 mt-2">${build.summary}</p>
-                        <div class="flex justify-between items-center mt-3 text-sm border-t border-[#2A2A2A] pt-2">
+                        <div class="flex justify-between items-center mt-3 text-sm border-t border-soft-gray pt-2">
                             <span class="text-gray-400">Difficulty: <span class="font-semibold text-yellow-300">${build.difficulty}</span></span>
                             <span class="text-gray-400">Survivability: <span class="font-semibold text-green-400">${build.survivability}</span></span>
                         </div>
@@ -621,6 +676,9 @@
         function showBuild(buildTitle, gameTitle) {
             const buildData = allBuilds.find(b => b.title === buildTitle && b.gameTitle === gameTitle);
             if (!buildData || !buildData.detail) return; // Guard clause
+
+            // Set global state for current build
+            currentDisplayedBuild = buildData;
 
             const buildContent = buildData.detail;
             
@@ -665,7 +723,7 @@
                     const description = parts.slice(1).join(':').trim(); // handles case where description might contain a colon
 
                     return `
-                        <li class="p-4 bg-gray-900 rounded-lg border border-gray-700">
+                        <li class="p-4 bg-badge rounded-lg border border-soft-gray">
                             <span class="font-bold text-green-400">${title}:</span> ${description}
                         </li>
                     `;
@@ -702,9 +760,9 @@
                 const textColorClass = gameCode === 'tg' ? 'text-purple-300' : (gameCode === 'w3' ? 'text-green-300' : 'text-red-300');
                 
                 metaDiv.innerHTML = `
-                    <span class="bg-gray-800 ${textColorClass} p-2 rounded-lg border border-gray-700">Class: ${buildContent.class}</span>
-                    <span class="bg-gray-800 ${textColorClass} p-2 rounded-lg border border-gray-700">Role: ${buildContent.role}</span>
-                    <span class="bg-gray-800 ${textColorClass} p-2 rounded-lg border border-gray-700">Difficulty: ${buildData.difficulty}</span>
+                    <span class="bg-badge ${textColorClass} p-2 rounded-lg border border-soft-gray">Class: ${buildContent.class}</span>
+                    <span class="bg-badge ${textColorClass} p-2 rounded-lg border border-soft-gray">Role: ${buildContent.role}</span>
+                    <span class="bg-badge ${textColorClass} p-2 rounded-lg border border-soft-gray">Difficulty: ${buildData.difficulty}</span>
                 `;
             }
             
@@ -712,11 +770,10 @@
             const backBtn = document.getElementById('back-to-list-btn');
             if (backBtn) {
                 backBtn.onclick = () => showPage(lastGamePage);
-                // Optionally update button text to be more specific
+                // Update button text to be more specific
                 backBtn.childNodes[1].nodeValue = ' Back to ' + gameTitle + ' Builds'; // Update the text node after the SVG
             }
-
-
+            
             // 9. Switch to the detail page
             showPage('detail');
         }
